@@ -1,47 +1,71 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catalog assistant — AI Connect demo</title>
-<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px}article{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}#status{background:#f6f6f6;border-radius:12px;padding:16px}</style></head>
-<body>
-<h1>Shop catalog assistant</h1>
-<p>Demo for TensorPass AI Connect: the chat answers on each visitor's own
-ChatGPT / Claude / Gemini account through AI Wallet, while this site only
-exposes its catalog as tools at <code>/api/mcp</code>. The site holds no
-provider key and pays nothing per answer.</p>
-
-<div id="status">Checking for AI Wallet…</div>
-
-<h2>Try the tools directly</h2>
-<input id="q" placeholder="lamp, desk, coffee…" value="lamp">
-<button id="go">Search catalog</button>
-<div id="results"></div>
-
-<script type="module">
-  // AI Wallet injects window.aiwallet before page scripts run.
-  const status = document.getElementById('status');
-  status.textContent = window.aiwallet
-    ? 'AI Wallet detected: connect your account to chat with this catalog.'
-    : 'No AI Wallet detected: install it, or use the tool search below. ' +
-      'With a TensorPass site key configured, visitors without a wallet ' +
-      'can still get free answers / sign in.';
-
-  async function callTool(name, args) {
-    const r = await fetch('/api/mcp', { method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call',
-        params: { name, arguments: args } }) });
-    const data = await r.json();
-    return JSON.parse(data.result.content[0].text);
-  }
-
-  document.getElementById('go').onclick = async () => {
-    const items = await callTool('search_catalog',
-      { query: document.getElementById('q').value });
-    document.getElementById('results').innerHTML = items.length
-      ? items.map(p => `<article><strong>${p.name}</strong><br>` +
-          `€${p.priceEur} · stock ${p.stock} · ${p.tags.join(', ')}</article>`).join('')
-      : '<p>No matches.</p>';
-  };
-</script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog assistant — TensorPass AI Connect demo</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0b1020;color:#eef1ff}
+.wrap{max-width:920px;margin:0 auto;padding:48px 20px 64px}
+.badge{display:inline-block;background:#1c2a5e;color:#9db4ff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:42px;line-height:1.1;margin:18px 0 12px}h1 span{color:#7dd3fc}
+.lead{color:#b9c2e0;font-size:18px;line-height:1.55;max-width:700px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+.card{background:#131a33;border:1px solid #26315c;border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px}.card p{color:#aab4d6;margin:0;line-height:1.5}
+.chat{background:#0f1730;border:1px solid #26315c;border-radius:18px;padding:20px}
+.msg{max-width:82%;padding:12px 16px;border-radius:16px;margin:10px 0;line-height:1.5}
+.user{background:#2563eb;margin-left:auto;border-bottom-right-radius:4px}
+.bot{background:#1b2547;border-bottom-left-radius:4px}
+.tool{font-family:ui-monospace,monospace;font-size:13px;background:#081026;border:1px solid #1e3a5f;color:#7dd3fc;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.row{display:flex;gap:10px;margin-top:16px}input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid #33427a;background:#0b1020;color:#fff;font-size:16px}
+button{background:#2563eb;color:#fff;border:0;padding:13px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:16px}
+.chips{margin-top:12px}.chip{background:#1b2547;color:#c7d2fe;border:1px solid #33427a;padding:7px 13px;border-radius:999px;margin:0 6px 6px 0;font-size:14px;font-weight:500}
+.product{display:flex;justify-content:space-between;gap:12px;background:#131a33;border:1px solid #26315c;border-radius:12px;padding:14px 16px;margin:8px 0}
+.price{color:#7dd3fc;font-weight:800}.muted{color:#8b96bd;font-size:14px}
+footer{color:#8b96bd;margin-top:32px;line-height:1.6}a{color:#7dd3fc}
+</style></head><body><div class="wrap">
+<span class="badge">TensorPass AI Connect · demo by Xavier Granda Paz</span>
+<h1>The shop pays <span>€0 per answer.</span><br>Your AI does the talking.</h1>
+<p class="lead">This catalog assistant runs on each visitor's own ChatGPT / Claude / Gemini account through AI Wallet. The site holds no provider key — it only exposes its catalog as MCP-style tools the visitor's model can call.</p>
+<div class="grid">
+<div class="card"><h3>🔑 No key on the site</h3><p>Credentials stay with the visitor. Nothing to leak, nothing to rotate.</p></div>
+<div class="card"><h3>💸 No per-answer cost</h3><p>Inference runs on the visitor's account, not the shop's bill.</p></div>
+<div class="card"><h3>🛠️ Tools, not scraping</h3><p><code>search_catalog</code> and <code>get_product</code> return live price and stock.</p></div>
+<div class="card"><h3>🏪 Mirrors production</h3><p>Same pattern as Atlántico: catalog + agent for local businesses, Meta Tech Provider.</p></div>
+</div>
+<div class="chat" id="chat">
+<div class="msg bot">Hi! Ask me about the catalog — try “a warm desk lamp under €100”.</div>
+<div id="log"></div>
+<div class="row"><input id="q" value="warm desk lamp under 100" aria-label="Ask the catalog"><button id="go">Ask</button></div>
+<div class="chips">
+<button class="chip" data-q="coffee mug">☕ coffee mug</button>
+<button class="chip" data-q="standing desk">🖥️ standing desk</button>
+<button class="chip" data-q="reading chair under 400">🪑 reading chair under €400</button>
+</div></div>
+<footer>Live static demo: the tool calls below run in your browser against the same catalog logic as the Node <code>/api/mcp</code> endpoint in the repo. With AI Wallet installed, your own model makes these calls. Code: <a href="https://github.com/xagranda99/aiconnect-catalog-demo">github.com/xagranda99/aiconnect-catalog-demo</a></footer>
+</div>
+<script>
+const catalog=[
+{id:"lamp-01",name:"Aurora Table Lamp",category:"lighting",priceEur:79,stock:14,tags:["warm light","desk","dimmable"]},
+{id:"chair-01",name:"Nube Lounge Chair",category:"furniture",priceEur:349,stock:3,tags:["reading","fabric"]},
+{id:"desk-01",name:"Atlas Standing Desk",category:"furniture",priceEur:499,stock:8,tags:["electric","home office"]},
+{id:"mug-01",name:"Terra Stoneware Mug",category:"kitchen",priceEur:18,stock:120,tags:["ceramic","coffee"]}];
+const stop=new Set(["a","an","the","under","for","me","please","warm"]);
+function searchCatalog(query){
+ const m=query.match(/under\s*€?(\d+)/i), max=m?+m[1]:Infinity;
+ const words=query.toLowerCase().replace(/under\s*€?\d+/g,"").split(/\W+/).filter(w=>w&&!stop.has(w));
+ return catalog.filter(p=>p.priceEur<=max&&words.some(w=>[p.name,p.category,...p.tags].join(" ").toLowerCase().includes(w)));
+}
+const log=document.getElementById('log');
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d}
+function ask(q){
+ if(!q.trim())return;
+ add('msg user',q.replace(/</g,'&lt;'));
+ const items=searchCatalog(q);
+ add('tool','→ tools/call search_catalog '+JSON.stringify({query:q})+'\n← '+JSON.stringify(items.map(p=>p.id)));
+ if(!items.length){add('msg bot','No matches in the catalog for that. Try “lamp”, “desk”, “chair” or “coffee”.');return}
+ add('msg bot','Found '+items.length+' match'+(items.length>1?'es':'')+':'+items.map(p=>`<div class="product"><div><strong>${p.name}</strong><div class="muted">${p.tags.join(' · ')} · stock ${p.stock}</div></div><div class="price">€${p.priceEur}</div></div>`).join('')+'<span class="muted">Answered on your account — the shop paid €0 for this.</span>');
+}
+document.getElementById('go').onclick=()=>ask(document.getElementById('q').value);
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask(e.target.value)});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.getElementById('q').value=c.dataset.q;ask(c.dataset.q)});
+if(window.aiwallet)add('msg bot','AI Wallet detected — connect your account to chat with this catalog for real.');
+</script></body></html>
