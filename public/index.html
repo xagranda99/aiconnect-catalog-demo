@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog assistant — AI Connect demo</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px}article{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}#status{background:#f6f6f6;border-radius:12px;padding:16px}</style></head>
+<body>
+<h1>Shop catalog assistant</h1>
+<p>Demo for TensorPass AI Connect: the chat answers on each visitor's own
+ChatGPT / Claude / Gemini account through AI Wallet, while this site only
+exposes its catalog as tools at <code>/api/mcp</code>. The site holds no
+provider key and pays nothing per answer.</p>
+
+<div id="status">Checking for AI Wallet…</div>
+
+<h2>Try the tools directly</h2>
+<input id="q" placeholder="lamp, desk, coffee…" value="lamp">
+<button id="go">Search catalog</button>
+<div id="results"></div>
+
+<script type="module">
+  // AI Wallet injects window.aiwallet before page scripts run.
+  const status = document.getElementById('status');
+  status.textContent = window.aiwallet
+    ? 'AI Wallet detected: connect your account to chat with this catalog.'
+    : 'No AI Wallet detected: install it, or use the tool search below. ' +
+      'With a TensorPass site key configured, visitors without a wallet ' +
+      'can still get free answers / sign in.';
+
+  async function callTool(name, args) {
+    const r = await fetch('/api/mcp', { method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call',
+        params: { name, arguments: args } }) });
+    const data = await r.json();
+    return JSON.parse(data.result.content[0].text);
+  }
+
+  document.getElementById('go').onclick = async () => {
+    const items = await callTool('search_catalog',
+      { query: document.getElementById('q').value });
+    document.getElementById('results').innerHTML = items.length
+      ? items.map(p => `<article><strong>${p.name}</strong><br>` +
+          `€${p.priceEur} · stock ${p.stock} · ${p.tags.join(', ')}</article>`).join('')
+      : '<p>No matches.</p>';
+  };
+</script>
+</body></html>
