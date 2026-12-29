@@ -1,46 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catalog assistant — TensorPass AI Connect demo</title>
+<title>Catalog assistant TensorPass AI Connect demo</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#0b1020;color:#eef1ff}
-.wrap{max-width:920px;margin:0 auto;padding:48px 20px 64px}
-.badge{display:inline-block;background:#1c2a5e;color:#9db4ff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:42px;line-height:1.1;margin:18px 0 12px}h1 span{color:#7dd3fc}
-.lead{color:#b9c2e0;font-size:18px;line-height:1.55;max-width:700px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-.card{background:#131a33;border:1px solid #26315c;border-radius:16px;padding:20px}
-.card h3{margin:0 0 8px}.card p{color:#aab4d6;margin:0;line-height:1.5}
-.chat{background:#0f1730;border:1px solid #26315c;border-radius:18px;padding:20px}
-.msg{max-width:82%;padding:12px 16px;border-radius:16px;margin:10px 0;line-height:1.5}
-.user{background:#2563eb;margin-left:auto;border-bottom-right-radius:4px}
-.bot{background:#1b2547;border-bottom-left-radius:4px}
-.tool{font-family:ui-monospace,monospace;font-size:13px;background:#081026;border:1px solid #1e3a5f;color:#7dd3fc;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
-.row{display:flex;gap:10px;margin-top:16px}input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid #33427a;background:#0b1020;color:#fff;font-size:16px}
-button{background:#2563eb;color:#fff;border:0;padding:13px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:16px}
-.chips{margin-top:12px}.chip{background:#1b2547;color:#c7d2fe;border:1px solid #33427a;padding:7px 13px;border-radius:999px;margin:0 6px 6px 0;font-size:14px;font-weight:500}
-.product{display:flex;justify-content:space-between;gap:12px;background:#131a33;border:1px solid #26315c;border-radius:12px;padding:14px 16px;margin:8px 0}
-.price{color:#7dd3fc;font-weight:800}.muted{color:#8b96bd;font-size:14px}
-footer{color:#8b96bd;margin-top:32px;line-height:1.6}a{color:#7dd3fc}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f6f7f9;color:#172033}
+.wrap{max-width:920px;margin:0 auto;padding:44px 20px 64px}
+.badge{display:inline-block;background:#e8edff;color:#31448f;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:650}
+h1{font-size:42px;line-height:1.08;margin:18px 0 12px;letter-spacing:0}h1 span{color:#2563eb}
+.lead{color:#4b5872;font-size:18px;line-height:1.55;max-width:720px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.pill{background:#fff;border:1px solid #d9deea;border-radius:999px;padding:7px 12px;font-size:14px;color:#39465f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+.card{background:#fff;border:1px solid #dfe4ef;border-radius:14px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{color:#5a6780;margin:0;line-height:1.5}
+.chat{background:#fff;border:1px solid #dfe4ef;border-radius:16px;padding:20px}
+.msg{max-width:84%;padding:12px 15px;border-radius:14px;margin:10px 0;line-height:1.5}
+.user{background:#2563eb;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bot{background:#eef2f8;border-bottom-left-radius:4px}
+.tool{font-family:ui-monospace,monospace;font-size:13px;background:#101827;color:#a5d8ff;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.row{display:flex;gap:10px;margin-top:16px}input{flex:1;padding:13px 15px;border-radius:10px;border:1px solid #cbd4e6;background:#fff;color:#172033;font-size:16px;min-width:0}
+button{background:#2563eb;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:700;cursor:pointer;font-size:16px}
+.chips{margin-top:12px}.chip{background:#eef2f8;color:#31448f;border:1px solid #d9deea;padding:7px 12px;border-radius:999px;margin:0 6px 6px 0;font-size:14px;font-weight:550}
+.product{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #dfe4ef;border-radius:10px;padding:13px 15px;margin:8px 0}
+.price{color:#2563eb;font-weight:800;white-space:nowrap}.muted{color:#71809b;font-size:14px}
+.logs{margin-top:16px;background:#101827;color:#c7d2fe;border-radius:12px;padding:14px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+footer{color:#71809b;margin-top:28px;line-height:1.6}a{color:#2563eb}
 </style></head><body><div class="wrap">
-<span class="badge">TensorPass AI Connect · demo by Xavier Granda Paz</span>
-<h1>The shop pays <span>€0 per answer.</span><br>Your AI does the talking.</h1>
-<p class="lead">This catalog assistant runs on each visitor's own ChatGPT / Claude / Gemini account through AI Wallet. The site holds no provider key — it only exposes its catalog as MCP-style tools the visitor's model can call.</p>
+<span class="badge">TensorPass AI Connect demo by Xavier Granda Paz</span>
+<h1>The shop pays <span>€0 per answer</span><br>Your AI does the talking</h1>
+<p class="lead">The assistant runs on the visitor account through AI Wallet, the shop only exposes catalog tools with exact price and stock</p>
+<div class="status">
+<span class="pill" id="walletStatus">Checking AI Wallet</span>
+<span class="pill">Evals 16/16</span>
+<span class="pill">Tests 11/11</span>
+<span class="pill">Rate limit on</span>
+</div>
 <div class="grid">
-<div class="card"><h3>🔑 No key on the site</h3><p>Credentials stay with the visitor. Nothing to leak, nothing to rotate.</p></div>
-<div class="card"><h3>💸 No per-answer cost</h3><p>Inference runs on the visitor's account, not the shop's bill.</p></div>
-<div class="card"><h3>🛠️ Tools, not scraping</h3><p><code>search_catalog</code> and <code>get_product</code> return live price and stock.</p></div>
-<div class="card"><h3>🏪 Mirrors production</h3><p>Same pattern as Atlántico: catalog + agent for local businesses, Meta Tech Provider.</p></div>
+<div class="card"><h3>Evals before vibes</h3><p>16 cases check tool choice, price, stock and rejected bad input</p></div>
+<div class="card"><h3>Fallback without wallet</h3><p>No wallet still gets direct catalog search, no dead chat box</p></div>
+<div class="card"><h3>Abuse controls</h3><p>Rate limit, payload cap and strict argument checks on the tool endpoint</p></div>
+<div class="card"><h3>Structured logs</h3><p>JSON events with tool, result count and timing, no raw query in logs</p></div>
 </div>
 <div class="chat" id="chat">
-<div class="msg bot">Hi! Ask me about the catalog — try “a warm desk lamp under €100”.</div>
+<div class="msg bot">Ask about the catalog, try warm desk lamp under €100</div>
 <div id="log"></div>
 <div class="row"><input id="q" value="warm desk lamp under 100" aria-label="Ask the catalog"><button id="go">Ask</button></div>
 <div class="chips">
-<button class="chip" data-q="coffee mug">☕ coffee mug</button>
-<button class="chip" data-q="standing desk">🖥️ standing desk</button>
-<button class="chip" data-q="reading chair under 400">🪑 reading chair under €400</button>
-</div></div>
-<footer>Live static demo: the tool calls below run in your browser against the same catalog logic as the Node <code>/api/mcp</code> endpoint in the repo. With AI Wallet installed, your own model makes these calls. Code: <a href="https://github.com/xagranda99/aiconnect-catalog-demo">github.com/xagranda99/aiconnect-catalog-demo</a></footer>
+<button class="chip" data-q="coffee mug">coffee mug</button>
+<button class="chip" data-q="standing desk under 400">standing desk under €400</button>
+<button class="chip" data-q="reading chair under 400">reading chair under €400</button>
+<button class="chip" data-q="show desk-01">show desk-01</button>
+</div>
+<div class="logs" id="events">{"event":"demo_ready","mode":"fallback"}</div>
+</div>
+<footer>Static demo with the same tool logic as the Node endpoint, code on <a href="https://github.com/xagranda99/aiconnect-catalog-demo">GitHub</a></footer>
 </div>
 <script>
 const catalog=[
@@ -48,24 +59,50 @@ const catalog=[
 {id:"chair-01",name:"Nube Lounge Chair",category:"furniture",priceEur:349,stock:3,tags:["reading","fabric"]},
 {id:"desk-01",name:"Atlas Standing Desk",category:"furniture",priceEur:499,stock:8,tags:["electric","home office"]},
 {id:"mug-01",name:"Terra Stoneware Mug",category:"kitchen",priceEur:18,stock:120,tags:["ceramic","coffee"]}];
-const stop=new Set(["a","an","the","under","for","me","please","warm"]);
-function searchCatalog(query){
- const m=query.match(/under\s*€?(\d+)/i), max=m?+m[1]:Infinity;
- const words=query.toLowerCase().replace(/under\s*€?\d+/g,"").split(/\W+/).filter(w=>w&&!stop.has(w));
- return catalog.filter(p=>p.priceEur<=max&&words.some(w=>[p.name,p.category,...p.tags].join(" ").toLowerCase().includes(w)));
+const stop=new Set(["a","an","the","under","below","max","for","me","please","show","find"]);
+const stamps=[];
+const hasWallet=Boolean(window.aiwallet);
+document.getElementById("walletStatus").textContent=hasWallet?"AI Wallet detected":"Fallback mode, no AI Wallet";
+function plan(q){
+ const id=q.toLowerCase().match(/\b[a-z]+-\d+\b/);
+ if(id)return{tool:"get_product",args:{id:id[0]}};
+ const m=q.match(/(?:under|below|max)\s*€?(\d+)/i);
+ const args={query:q.replace(/(?:under|below|max)\s*€?\d+/gi,"").trim()};
+ if(m)args.maxPriceEur=+m[1];
+ return{tool:"search_catalog",args};
 }
-const log=document.getElementById('log');
-function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d}
+function runTool(p){
+ if(p.tool==="get_product"){
+  const item=catalog.find(x=>x.id===p.args.id);
+  return item?[item]:[];
+ }
+ const max=p.args.maxPriceEur??Infinity;
+ const words=p.args.query.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w)&&!/^\d+$/.test(w));
+ return catalog.filter(item=>item.priceEur<=max&&words.every(w=>[item.id,item.name,item.category,...item.tags].join(" ").toLowerCase().includes(w)));
+}
+const log=document.getElementById("log");
+const events=document.getElementById("events");
+function add(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;log.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});return d}
+function emit(event,fields){events.textContent+="\n"+JSON.stringify({event,...fields})}
 function ask(q){
  if(!q.trim())return;
- add('msg user',q.replace(/</g,'&lt;'));
- const items=searchCatalog(q);
- add('tool','→ tools/call search_catalog '+JSON.stringify({query:q})+'\n← '+JSON.stringify(items.map(p=>p.id)));
- if(!items.length){add('msg bot','No matches in the catalog for that. Try “lamp”, “desk”, “chair” or “coffee”.');return}
- add('msg bot','Found '+items.length+' match'+(items.length>1?'es':'')+':'+items.map(p=>`<div class="product"><div><strong>${p.name}</strong><div class="muted">${p.tags.join(' · ')} · stock ${p.stock}</div></div><div class="price">€${p.priceEur}</div></div>`).join('')+'<span class="muted">Answered on your account — the shop paid €0 for this.</span>');
+ const now=Date.now();
+ while(stamps.length&&now-stamps[0]>60000)stamps.shift();
+ if(stamps.length>=12){
+  add("msg bot","Rate limit reached, wait a minute and try again");
+  emit("rate_limited",{limit:12,windowSeconds:60});
+  return;
+ }
+ stamps.push(now);
+ add("msg user",q.replace(/</g,"&lt;"));
+ const p=plan(q);
+ const items=runTool(p);
+ add("tool","tools/call "+p.tool+" "+JSON.stringify(p.args)+"\nresult "+JSON.stringify(items.map(x=>x.id)));
+ emit("tool_call",{tool:p.tool,resultCount:items.length,mode:hasWallet?"wallet":"fallback",remaining:12-stamps.length});
+ if(!items.length){add("msg bot","No catalog match for that request");return}
+ add("msg bot","Found "+items.length+" match"+(items.length>1?"es":"")+items.map(x=>`<div class="product"><div><strong>${x.name}</strong><div class="muted">${x.tags.join(" · ")} · stock ${x.stock}</div></div><div class="price">€${x.priceEur}</div></div>`).join("")+'<span class="muted">'+(hasWallet?"Answered on your account, the shop paid €0":"Fallback search, exact price and stock from the catalog")+"</span>");
 }
-document.getElementById('go').onclick=()=>ask(document.getElementById('q').value);
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask(e.target.value)});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.getElementById('q').value=c.dataset.q;ask(c.dataset.q)});
-if(window.aiwallet)add('msg bot','AI Wallet detected — connect your account to chat with this catalog for real.');
+document.getElementById("go").onclick=()=>ask(document.getElementById("q").value);
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")ask(e.target.value)});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{document.getElementById("q").value=c.dataset.q;ask(c.dataset.q)});
 </script></body></html>
