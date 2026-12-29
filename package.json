@@ -1,1 +1,15 @@
-{"description":"Catalog assistant demo built for TensorPass AI Connect: visitor-account AI chat over site-owned MCP-style tools, no provider key on the site.","engines":{"node":">=20"},"name":"aiconnect-catalog-demo","private":true,"scripts":{"start":"node src/server.js","test":"node --test"},"type":"module","version":"0.1.0"}
+{
+  "description": "Catalog assistant demo built for TensorPass AI Connect: visitor-account AI chat over site-owned MCP-style tools, no provider key on the site.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "aiconnect-catalog-demo",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "eval": "node src/evals.js"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}
